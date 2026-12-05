@@ -5,7 +5,7 @@ from .base import BaseEvaluator
 class WordTranslationEvaluator(BaseEvaluator):
     """
     The evaluator for Word Translation is also used in Word Translation With Context. 
-    The class primarily relies on lexicons to ascertain whether a model's trnaslation of 
+    The class primarily relies on lexicons to ascertain whether a model's translation of 
     a word is correct.
     """
     def __init__(self):
