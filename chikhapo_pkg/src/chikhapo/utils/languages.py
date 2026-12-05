@@ -1,13 +1,14 @@
 import pycountry
+import re
 import string
 
 def convert_iso_to_name(lang):
-    query = pycountry.languages.get(alpha_3=lang)
-    if query:
-        lang_name = query.name
-        lang_name = lang_name.translate(str.maketrans('', '', string.punctuation))
-        return lang_name
-    return ""
+    code = lang.split("_")[0].strip()          # "fra_Latn" -> "fra"
+    try:
+        name = pycountry.languages.lookup(code).name
+    except LookupError:
+        return ""
+    return re.sub(r"\s*\(.*?\)", "", name).strip()   # "Swahili (macrolanguage)" -> "Swahili"
 
 def get_direction_of_lang_pair(lang_pair):
     if lang_pair.endswith("_eng") or lang_pair.endswith("-eng"):

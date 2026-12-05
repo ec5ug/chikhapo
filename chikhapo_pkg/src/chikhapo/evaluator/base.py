@@ -41,6 +41,9 @@ class BaseEvaluator:
 
     def get_lang_score(self):
         return self.lang_score
+
+    def get_word_scores(self):
+        return self.word_scores
     
     def read_prediction_file(self, file_path):
         if not file_path.endswith("json"):
